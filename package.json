@@ -1,0 +1,49 @@
+{
+  "name": "colmad-auto",
+  "version": "1.0.0",
+  "description": "Colmad Auto workshop website + admin CRM (API lives in /server)",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c green,blue \"npm run dev --prefix server\" \"vite\"",
+    "dev:web": "vite",
+    "dev:api": "npm run dev --prefix server",
+    "dev:admin": "npm run dev --prefix admin",
+    "dev:all": "concurrently -k -n api,web,admin -c green,blue,magenta \"npm run dev --prefix server\" \"vite\" \"npm run dev --prefix admin\"",
+    "build": "tsc --noEmit && vite build",
+    "build:admin": "npm run build --prefix admin",
+    "start": "concurrently -k -n api,web -c green,blue \"npm start --prefix server\" \"vite\"",
+    "start:api": "npm start --prefix server",
+    "start:web": "vite",
+    "start:admin": "npm run preview --prefix admin",
+    "seed": "npm run seed --prefix server",
+    "typecheck": "tsc --noEmit && npm run typecheck --prefix admin && npm run typecheck --prefix server",
+    "postinstall": "node -e \"import('node:fs').then(async fs=>{const {execSync}=await import('node:child_process'); for (const d of ['server','admin']) { if (fs.existsSync(d+'/package.json')) execSync('npm install --prefix '+d,{stdio:'inherit'}); }})\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.5.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.87.0",
+    "motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "simple-icons": "^16.39.0",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

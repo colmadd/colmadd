@@ -1,0 +1,237 @@
+/* Sterling Gate kinetic fullscreen menu — scoped under .sg-kinetic */
+
+.sg-kinetic {
+  --sg-primary: #010180;
+  --sg-primary-soft: #1a1aa6;
+  --sg-dark: #010180;
+  --sg-panel: #010180;
+  --sg-panel-2: #010166;
+  --sg-panel-3: #01014d;
+  --sg-text: #f8fafc;
+  --sg-muted: rgba(248, 250, 252, 0.7);
+  --sg-ease: cubic-bezier(0.65, 0.05, 0, 1);
+}
+
+.sg-kinetic .site-header-wrapper {
+  display: none;
+}
+
+.sg-kinetic .fullscreen-menu-container {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.sg-kinetic .nav-overlay-wrapper {
+  position: fixed;
+  inset: 0;
+  display: none;
+  pointer-events: auto;
+  z-index: 60;
+}
+
+.sg-kinetic .nav-overlay-wrapper[data-nav="open"] {
+  display: block;
+}
+
+.sg-kinetic .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(1, 1, 128, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+}
+
+.sg-kinetic .menu-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--sg-text);
+  /* Solid brand panel — never see page content through the menu */
+  background: #010180;
+  will-change: transform;
+}
+
+.sg-kinetic .menu-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #010180;
+}
+
+.sg-kinetic .backdrop-layer {
+  position: absolute;
+  inset: 0;
+  transform: translateX(101%);
+  will-change: transform;
+}
+
+.sg-kinetic .backdrop-layer.first {
+  background: #01014d;
+}
+
+.sg-kinetic .backdrop-layer.second {
+  background: #010166;
+}
+
+.sg-kinetic .backdrop-layer:not(.first):not(.second) {
+  background: #010180;
+}
+
+.sg-kinetic .menu-logo-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0.14;
+}
+
+.sg-kinetic .menu-logo-watermark img {
+  width: min(72vw, 17rem);
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sg-kinetic .menu-content-wrapper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: calc(5.5rem + env(safe-area-inset-top, 0px)) 1.35rem
+    calc(1.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.sg-kinetic .menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sg-kinetic .menu-list-item {
+  overflow: hidden;
+}
+
+.sg-kinetic .nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.85rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 0.85rem;
+}
+
+.sg-kinetic .nav-link-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(1.65rem, 8vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  transform-origin: left bottom;
+}
+
+.sg-kinetic .nav-link-hover-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.08);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--sg-ease);
+  border-radius: inherit;
+}
+
+.sg-kinetic .nav-link:hover .nav-link-hover-bg,
+.sg-kinetic .nav-link:focus-visible .nav-link-hover-bg,
+.sg-kinetic .nav-link.is-active .nav-link-hover-bg {
+  transform: scaleX(1);
+}
+
+.sg-kinetic .nav-link.is-active .nav-link-text {
+  color: #fff;
+}
+
+.sg-kinetic .menu-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0 0.35rem;
+}
+
+.sg-kinetic .menu-meta-label {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sg-muted);
+}
+
+.sg-kinetic .menu-meta-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: #fff;
+  color: #0f172a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sg-kinetic .menu-meta-cta:hover {
+  background: #e2e8f0;
+}
+
+.sg-kinetic .menu-close-floating {
+  position: absolute;
+  top: calc(0.85rem + env(safe-area-inset-top, 0px));
+  right: 0.85rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.sg-kinetic .menu-close-floating:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (min-width: 768px) {
+  /* Desktop keeps the liquid pill — hide kinetic overlay entirely */
+  .sg-kinetic {
+    display: none !important;
+  }
+}
