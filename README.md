@@ -2,6 +2,12 @@
 
 Colmad Auto workshop website (Vite + React).
 
+## Live
+
+- Website: https://www.colmadauto.co.za/
+- Admin: https://adminsite.colmadauto.co.za/
+- API: https://colmadbe-eight.vercel.app/
+
 ## Related repos
 
 - API: https://github.com/colmadd/colmadbe
