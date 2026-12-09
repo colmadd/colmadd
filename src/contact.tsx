@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react"
+import { useState, type FormEvent } from "react"
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -83,10 +83,6 @@ export default function ContactPage() {
   const [saving, setSaving] = useState(false)
   const [done, setDone] = useState(false)
   const [error, setError] = useState("")
-
-  useEffect(() => {
-    document.title = "Contact — Colmad Auto"
-  }, [])
 
   const openChat = () => window.dispatchEvent(new Event("open-chat"))
 

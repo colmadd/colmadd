@@ -8,6 +8,7 @@ import { PageLoader } from "@/components/page-loader"
 import { SiteNav } from "@/components/site-nav"
 import { WhatsAppGate } from "@/components/whatsapp-gate"
 import { usePath } from "@/lib/router"
+import { applySeo } from "@/lib/seo"
 import Home from "./home"
 import "./style.css"
 
@@ -25,14 +26,6 @@ const ServicesPage = lazy(loaders.services)
 const StatusPage = lazy(loaders.status)
 const Gallery = lazy(loaders.gallery)
 const ContactPage = lazy(loaders.contact)
-
-const TITLES: Record<string, string> = {
-  "/services": "Services — Colmad Auto",
-  "/status": "Check Car Status — Colmad Auto",
-  "/gallery": "Heritage Gallery — Colmad Auto",
-  "/contact": "Contact — Colmad Auto",
-}
-const DEFAULT_TITLE = "Colmad Auto — German Engines Specialists"
 
 function PublicPage({ path }: { path: string }) {
   switch (path) {
@@ -59,7 +52,7 @@ function PublicSite() {
   }, [navPath])
 
   useEffect(() => {
-    document.title = TITLES[pagePath] ?? DEFAULT_TITLE
+    applySeo(pagePath)
     if (!location.hash) window.scrollTo({ top: 0, behavior: "instant" })
   }, [pagePath])
 

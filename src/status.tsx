@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import {
   CheckCircle2,
   Circle,
@@ -115,10 +115,6 @@ export default function StatusPage() {
   const [invoiceBusy, setInvoiceBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<Result | null>(null)
-
-  useEffect(() => {
-    document.title = "Check Car Status — Colmad Auto"
-  }, [])
 
   async function runLookup() {
     setError(null)

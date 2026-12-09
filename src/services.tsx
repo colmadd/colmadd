@@ -1,4 +1,3 @@
-import { useEffect } from "react"
 import {
   ArrowRight,
   Car,
@@ -60,10 +59,6 @@ export default function ServicesPage() {
   const site = useSiteContent()
   const page = site.servicesPage
   const p = MOBILE_PARTNER
-
-  useEffect(() => {
-    document.title = "Services — Colmad Auto"
-  }, [])
 
   const openChat = () => window.dispatchEvent(new Event("open-chat"))
   const waHref = `https://wa.me/${p.whatsapp}?text=${encodeURIComponent(

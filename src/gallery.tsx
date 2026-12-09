@@ -63,10 +63,6 @@ const PHOTOS: Photo[] = ALTS.map((alt, i) => {
 export default function Gallery() {
   const [photos, setPhotos] = useState<Photo[]>(PHOTOS)
 
-  useEffect(() => {
-    document.title = "Heritage Gallery — Colmad Auto"
-  }, [])
-
   // Prefer Cloudinary images from Mongo when available; fall back to local workshop photos.
   useEffect(() => {
     let cancelled = false
